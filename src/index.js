@@ -7,6 +7,9 @@ const server = new ApolloServer({
       id: ID
       hello: String
       age: Int
+      average: Float!
+      married: Boolean
+      arrayString: [String]!
     }
   `,
   resolvers: {
@@ -14,6 +17,9 @@ const server = new ApolloServer({
       id: ()=> "1asd987-1",
       hello: () => "Olá mundo",
       age: () => 30,
+      average: ()=> 50.55,
+      married: ()=> false,
+      arrayString: ()=>[null]
     },
   },
   plugins: [ApolloServerPluginLandingPageGraphQLPlayground()],
