@@ -8,6 +8,10 @@ export const userTypeDefs = gql`
 
   type User{
     id: ID!
+    firstname: String!
+    lastname: String!
     username: String!
+    indexRef: Int!
+    cretedAt: String!
   }
 `;
