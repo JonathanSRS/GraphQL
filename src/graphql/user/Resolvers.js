@@ -1,15 +1,12 @@
-import fetch from 'node-fetch'
-
-const user = () => {
-  return {
-    id: '1',
-    username: 'Jonathan'
-  };
+const user = async (_,{ id }, { fetch }) => {
+  const response = await fetch(`http://localhost:3000/users/${id}`);
+  const user = await response.json();
+  return user;
 };
 
-const users = async () => {
+const users = async (_,__, {fetch}) => {
   const users = await fetch('http://localhost:3000/users')
-  return users.json()
+  return users.json();
 };
 
 export const userResolvers = {
