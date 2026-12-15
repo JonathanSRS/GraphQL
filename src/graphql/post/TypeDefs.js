@@ -12,6 +12,7 @@ export const postTypeDefs = gql`
     body: String
     indexRef: Int
     createdAt: String
+    unixTimestamp: String
   }
 `;
 // "id": "940",
