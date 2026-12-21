@@ -1,0 +1,16 @@
+mutation CREATE_POST($userId: String! = "809") {
+  createPost(data: {
+    title: "novo title"
+    body: "O conteúdo"
+    userId: $userId
+  }){
+    id
+    title
+    body
+    user {
+      firstName
+    }
+    indexRef
+    createdAt
+  }
+}

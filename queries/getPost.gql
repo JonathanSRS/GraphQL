@@ -1,0 +1,15 @@
+query GET_POST_2{
+  post(id:"940"){
+     ... on Post{
+      id
+    	unixTimestamp
+      user{
+        id
+      }
+    }
+  	... on PostNotFoundError{
+    	statusCode
+    	message
+  	}
+  }
+}

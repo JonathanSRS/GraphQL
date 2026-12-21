@@ -1,0 +1,17 @@
+mutation PATCH_POSTS {
+updatePost(postId:"aO34sCg" data: {
+    title: "UPDATE - title"
+    body: "O conteúdo"
+    userId: "903"
+  }){
+    id
+    title
+    body
+    user {
+      firstName
+    }
+    indexRef
+    createdAt
+  }
+}
+

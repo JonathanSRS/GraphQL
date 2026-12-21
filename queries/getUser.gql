@@ -1,0 +1,13 @@
+query GET_USER($id: ID!){
+  user(id: $id){
+    id
+    firstName
+    lastName
+    userName
+    indexRef
+    createdAt
+    posts{
+      id
+    }
+  }
+}
