@@ -1,8 +1,12 @@
-const url = 'http://localhost:3000'
+import { makeUserDataLoader } from "./user/dataloaders";
+import { getUsers } from "./user/utils";
+
+const url = process.env.API_URL
 
 export const context = () =>{
   return {
-    getUsers: (path = '/') => fetch(`${url}/users${path}`),
+    userDataLoader: makeUserDataLoader(getUsers(fetch)),
+    getUsers: getUsers(fetch),
     getPosts: (path = '/') => fetch(`${url}/posts${path}`),
   };
 };

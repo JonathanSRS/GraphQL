@@ -15,13 +15,18 @@ const posts = async (_, __, { getPosts }) =>{
   return posts.json();
 };
 
+const user = async ({ userId }, _, { userDataLoader }) =>{
+  return userDataLoader.load(userId);
+};
+
 export const postResolvers ={
   Query: { post, posts},
   Post: {
     unixTimestamp: ({createdAt}) =>{
       const timestamp = new Date(createdAt).getTime()/1000;
-      return Math.floor(timestamp)
-    }
+      return Math.floor(timestamp);
+    },
+    user
   },
   PostResult: {
     __resolveType:(obj) => {
