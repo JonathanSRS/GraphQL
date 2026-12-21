@@ -1,6 +1,5 @@
-const post = async (_, { id }, { getPosts }) =>{
-  const response = await getPosts(`/${id}`);
-  const post = await response.json();
+const post = async (_, { id }, { dataSources }) =>{
+  const post = await dataSources.PostApi.getPost(id);
   if(typeof post.id == 'undefined'){
     return{
       statusCode: 404,
@@ -10,9 +9,9 @@ const post = async (_, { id }, { getPosts }) =>{
   return post;
 };
 
-const posts = async (_, __, { getPosts }) =>{
-  const posts = await getPosts();
-  return posts.json();
+const posts = async (_, __, { dataSources }) =>{
+  const posts = await dataSources.PostApi.getPosts();
+  return posts;
 };
 
 const user = async ({ userId }, _, { userDataLoader }) =>{

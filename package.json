@@ -13,6 +13,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "apollo-datasource-rest": "^3.7.0",
     "apollo-server": "^3.13.0",
     "dataloader": "^2.2.3",
     "dotenv": "^18.0.10",
