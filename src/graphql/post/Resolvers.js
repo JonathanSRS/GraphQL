@@ -26,6 +26,10 @@ const updatePost = async(_, {postId, data }, { dataSources }) => {
   return dataSources.PostApi.updatePost(postId, data)
 }
 
+const deletePost = async(_, {postId}, { dataSources }) => {
+  return dataSources.PostApi.deletePost(postId)
+}
+
 export const postResolvers ={
   Query: { post, posts},
   Post: {
@@ -42,5 +46,5 @@ export const postResolvers ={
       return null;
     },
   },
-  Mutation: { createPost, updatePost }
+  Mutation: { createPost, updatePost, deletePost }
 };
