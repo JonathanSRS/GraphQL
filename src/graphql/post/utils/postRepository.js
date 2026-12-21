@@ -11,6 +11,21 @@ export const createPostFn = async (postData, dataSource) => {
   return await dataSource.post('', {...postInfo });
 }
 
+export const updatePostFn = async (postId, postData, dataSource) => {
+  if(!postId){
+    throw new ValidationError('Missing postId')
+  }
+
+  if(typeof postData.userId !== 'undefined'){
+    if (!postData.userId) {
+      throw new ValidationError('userId missing')
+    }
+    await userExists(postData.userId, dataSource)
+  }
+
+  return await dataSource.patch(postId, {...postData });
+}
+
 const userExists = async(userId, dataSource) => {
   try{
     await dataSource.context.dataSources.UsersApi.get(userId)
