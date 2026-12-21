@@ -1,12 +1,11 @@
-const user = async (_,{ id }, { getUsers }) => {
-  const response = await getUsers(`/${id}`);
-  const user = await response.json();
+const user = async (_,{ id }, { dataSources }) => {
+  const user = await dataSources.UsersApi.getUser(id);
   return user;
 };
 
-const users = async (_,__, { getUsers }) => {
-  const users = await getUsers()
-  return users.json();
+const users = async (_,__, { dataSources }) => {
+  const users = await dataSources.UsersApi.getUsers();
+  return users;
 };
 
 const posts = ({ id }, _, { postDataLoader }) =>{
