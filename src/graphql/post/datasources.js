@@ -1,4 +1,5 @@
 import { RESTDataSource } from "apollo-datasource-rest";
+import { createPostFn } from "./utils/postRepository";
 
 export class PostApi extends RESTDataSource{
   constructor(){
@@ -6,8 +7,8 @@ export class PostApi extends RESTDataSource{
     this.baseURL = `${process.env.API_URL}/posts`;
   }
 
-  async getPosts(){
-    return this.get('', undefined, {
+  async getPosts(urlParams = {}){
+    return this.get('', urlParams, {
       cacheOptions: { ttl: 60},
     })
   }
@@ -16,5 +17,9 @@ export class PostApi extends RESTDataSource{
     return this.get(id,'/', undefined, {
       cacheOptions: { ttl: 60},
     })
+  }
+
+  async createPost(postData){
+    return createPostFn(postData, this)
   }
 }

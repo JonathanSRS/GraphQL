@@ -18,6 +18,10 @@ const user = async ({ userId }, _, { userDataLoader }) =>{
   return userDataLoader.load(userId);
 };
 
+const createPost = async(_, { data }, { dataSources }) => {
+  return dataSources.PostApi.createPost(data)
+}
+
 export const postResolvers ={
   Query: { post, posts},
   Post: {
@@ -34,4 +38,5 @@ export const postResolvers ={
       return null;
     },
   },
+  Mutation: { createPost }
 };

@@ -6,6 +6,10 @@ export const postTypeDefs = gql`
     posts: [Post!]!
   }
 
+  extend type Mutation{
+    createPost(data: CreatePostInput!): Post!
+  }
+
   union PostResult = PostNotFoundError | Post
 
   type PostNotFoundError{
@@ -21,5 +25,11 @@ export const postTypeDefs = gql`
     indexRef: Int
     createdAt: String
     unixTimestamp: String
+  }
+
+  input CreatePostInput{
+    title: String!
+    body: String!
+    userId: String!
   }
 `;
