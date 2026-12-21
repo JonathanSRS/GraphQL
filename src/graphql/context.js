@@ -1,7 +1,7 @@
-import { makePostDataLoader } from "./post/dataloaders";
-import { makeUserDataLoader } from "./user/dataloaders";
+import { makePostDataLoader } from "./post/dataLoaders";
+import { makeUserDataLoader } from "./user/dataLoaders";
 import { getUsers } from "./user/utils";
-import { getPosts } from "./post/utils";
+import { getPosts } from "./post/utils/utils";
 
 const url = process.env.API_URL
 
