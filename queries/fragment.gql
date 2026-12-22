@@ -1,0 +1,15 @@
+fragment user on User {
+  id
+  firstName
+  lastName
+}
+
+query GET_USER($id: ID!) {
+  user(id: $id) {
+    ...user
+  }
+  user2: user(id: "29") {
+    id
+    userName
+  }
+}
