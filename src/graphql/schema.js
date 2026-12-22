@@ -5,6 +5,8 @@ import { scalarTypeResolver } from "./scalarType/REsolver";
 import { scalarTypeDefs } from "./scalarType/TypeDefs";
 import { postTypeDefs } from "./post/TypeDefs";
 import { postResolvers } from "./post/Resolvers";
+import { loginTypeDefs } from "./login/TypeDefs";
+import { loginResolvers } from "./login/Resolvers";
 
 const rootTypeDefs = gql`
   type Query{
@@ -26,5 +28,5 @@ const rootResolvers = {
   }
 };
 
-export const typeDefs = [rootTypeDefs, userTypeDefs, postTypeDefs, scalarTypeDefs];
-export const resolvers = [rootResolvers, userResolvers, postResolvers, scalarTypeResolver];
+export const typeDefs = [rootTypeDefs, userTypeDefs, postTypeDefs, scalarTypeDefs, loginTypeDefs];
+export const resolvers = [rootResolvers, userResolvers, postResolvers, scalarTypeResolver, loginResolvers];

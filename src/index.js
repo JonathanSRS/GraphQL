@@ -4,6 +4,7 @@ import { resolvers, typeDefs } from "./graphql/schema";
 import { context } from "./graphql/context";
 import { PostApi } from "./graphql/post/dataSources";
 import { UsersApi } from "./graphql/user/dataSouces";
+import { LoginApi } from "./graphql/login/dataSources";
 
 const server = new ApolloServer({
   typeDefs,
@@ -13,6 +14,7 @@ const server = new ApolloServer({
     return {
         PostApi: new PostApi(),
         UsersApi: new UsersApi(),
+        LoginApi: new LoginApi(),
     };
   },
   plugins: [ApolloServerPluginLandingPageGraphQLPlayground()],
