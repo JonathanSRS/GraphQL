@@ -1,3 +1,5 @@
+import { AuthenticationError } from "apollo-server";
+
 const user = async (_,{ id }, { dataSources }) => {
   const user = await dataSources.UsersApi.getUser(id);
   return user;
@@ -16,7 +18,11 @@ const createUser = async(_, { data }, { dataSources }) => {
   return dataSources.UsersApi.createUser(data);
 };
 
-const updateUser = async(_, { userId, data }, { dataSources }) => {
+const updateUser = async(_, { userId, data }, { dataSources, loggerUserId }) => {
+
+  if(!loggerUserId) throw new AuthenticationError("You have to log in")
+  if(userId !== loggerUserId) throw new AuthenticationError("You cannot update this user.")
+
   return dataSources.UsersApi.updateUser(userId, data);
 };
 
