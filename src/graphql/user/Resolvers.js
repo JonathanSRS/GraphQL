@@ -1,4 +1,5 @@
 import { AuthenticationError } from "apollo-server";
+import { checkOwner } from "../login/utils/loginFunctions";
 
 const user = async (_,{ id }, { dataSources }) => {
   const user = await dataSources.UsersApi.getUser(id);
@@ -20,13 +21,13 @@ const createUser = async(_, { data }, { dataSources }) => {
 
 const updateUser = async(_, { userId, data }, { dataSources, loggerUserId }) => {
 
-  if(!loggerUserId) throw new AuthenticationError("You have to log in")
-  if(userId !== loggerUserId) throw new AuthenticationError("You cannot update this user.")
+  checkOwner(userId, loggerUserId)
 
   return dataSources.UsersApi.updateUser(userId, data);
 };
 
-const deleteUser = async(_, { userId }, { dataSources }) => {
+const deleteUser = async(_, { userId }, { dataSources, loggerUserId }) => {
+  checkOwner(userId, loggerUserId)
   return dataSources.UsersApi.deleteUser(userId)
 }
 
