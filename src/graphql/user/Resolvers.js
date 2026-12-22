@@ -12,10 +12,23 @@ const posts = ({ id }, _, { postDataLoader }) =>{
   return postDataLoader.load(id);
 };
 
+const createUser = async(_, { data }, { dataSources }) => {
+  return dataSources.UsersApi.createUser(data);
+};
+
+const updateUser = async(_, { userId, data }, { dataSources }) => {
+  return dataSources.UsersApi.updateUser(userId, data);
+};
+
+const deleteUser = async(_, { userId }, { dataSources }) => {
+  return dataSources.UsersApi.deleteUser(userId)
+}
+
 export const userResolvers = {
   Query: {
     user,
     users
   },
-  User: {posts}
+  User: {posts},
+  Mutation: { createUser, updateUser, deleteUser }
 };

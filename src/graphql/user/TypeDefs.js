@@ -6,6 +6,12 @@ export const userTypeDefs = gql`
     users: [User!]!
   }
 
+  extend type Mutation {
+    createUser(data: createdUserInput!): User!
+    updateUser(userId: ID! data: UpdateUserInput!): User!
+    deleteUser(userId: ID!): Boolean!
+  }
+
   type User{
     id: ID!
     firstName: String!
@@ -14,5 +20,19 @@ export const userTypeDefs = gql`
     indexRef: Int!
     createdAt: String!
     posts: [Post!]!
+  }
+
+  input createdUserInput{
+    firstName: String!
+    lastName: String!
+    userName: String!
+    password: String!
+  }
+
+  input UpdateUserInput{
+    firstName: String
+    lastName: String
+    userName: String
+    password: String
   }
 `;
