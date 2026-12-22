@@ -1,0 +1,9 @@
+mutation LOGIN {
+  login(data: {
+    userName: "j.silva"
+    password: "12Ra78_"
+  }){
+    userId
+    token
+  }
+}

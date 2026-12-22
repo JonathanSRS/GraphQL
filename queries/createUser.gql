@@ -1,0 +1,15 @@
+mutation CREATE_USER{
+  createUser(
+    data:{
+      firstName: "Jonathan"
+    	lastName: "Silva"
+      userName: "j.santos"
+      password: "12Ra78_"
+    }
+  ){
+    id
+    indexRef
+    firstName
+    createdAt
+  }
+}
