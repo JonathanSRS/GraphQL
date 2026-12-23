@@ -9,8 +9,25 @@ export class LoginApi extends RESTDataSource{
     this.baseURL = `${process.env.API_URL}/users/`;
   }
 
+  async getUser(userName) {
+      const user = await this.get('', { userName }, { cacheOptions: { ttl: 0 }});
+      const found = !!user.length;
+
+      if(!found) throw new AuthenticationError('User does not exist.');
+
+      return user;
+  }
+
+  async logout(userName){
+    const user = await this.getUser(userName);
+    if (user[0].id !== this.context.loggerUserId) throw new AuthenticationError('You are not this user.');
+
+    await this.patch(user[0].id, { token: ''}, { cacheOptions: {ttl: 0 }});
+    return true;
+  }
+
   async login(userName, password){
-    const user = await this.get('', { userName }, { cacheOptions: { ttl: 0 }});
+    const user = await this.getUser(userName);
     const found = !!user.length;
 
     if(!found) throw new AuthenticationError('User does not exist.');
