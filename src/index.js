@@ -17,7 +17,11 @@ const server = new ApolloServer({
         LoginApi: new LoginApi(),
     };
   },
-  plugins: [ApolloServerPluginLandingPageGraphQLPlayground()],
+  plugins: [ApolloServerPluginLandingPageGraphQLPlayground({
+      settings: {
+        "schema.polling.enable": false,
+      },
+    }),],
 });
 
 server.listen(4003).then(({ url }) => {
