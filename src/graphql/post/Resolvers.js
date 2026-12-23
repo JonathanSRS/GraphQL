@@ -1,3 +1,5 @@
+import { checkIsLoggedIn } from "../login/utils/loginFunctions";
+
 const post = async (_, { id }, { dataSources }) =>{
   const post = await dataSources.PostApi.getPost(id);
   if(typeof post.id == 'undefined'){
@@ -9,7 +11,8 @@ const post = async (_, { id }, { dataSources }) =>{
   return post;
 };
 
-const posts = async (_, __, { dataSources }) =>{
+const posts = async (_, __, { dataSources, loggerUserId }) =>{
+  checkIsLoggedIn(loggerUserId)
   const posts = await dataSources.PostApi.getPosts();
   return posts;
 };
@@ -18,15 +21,19 @@ const user = async ({ userId }, _, { userDataLoader }) =>{
   return userDataLoader.load(userId);
 };
 
-const createPost = async(_, { data }, { dataSources }) => {
+const createPost = async(_, { data }, { dataSources, loggerUserId }) => {
+  checkIsLoggedIn(loggerUserId);
+  data.userId = loggerUserId;
   return dataSources.PostApi.createPost(data)
 }
 
-const updatePost = async(_, {postId, data }, { dataSources }) => {
+const updatePost = async(_, {postId, data }, { dataSources, loggerUserId }) => {
+  checkIsLoggedIn(loggerUserId)
   return dataSources.PostApi.updatePost(postId, data)
 }
 
-const deletePost = async(_, {postId}, { dataSources }) => {
+const deletePost = async(_, {postId}, { dataSources, loggerUserId }) => {
+  checkIsLoggedIn(loggerUserId)
   return dataSources.PostApi.deletePost(postId)
 }
 
