@@ -1,0 +1,13 @@
+mutation PATCH_USER{
+  updateUser(
+    userId: "NCXAqLA"
+    data:{
+      userName: "j.silva"
+    }
+  ){
+    id
+    indexRef
+    firstName
+    createdAt
+  }
+}
