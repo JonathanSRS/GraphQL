@@ -6,12 +6,9 @@ import jwt from "jsonwebtoken";
 import { UsersApi } from "./user/dataSouces";
 
 const url = process.env.API_URL
-const authorizeUser = async (req) => {
-  const { headers } = req;
-  const { authorization } = headers;
 
+const verifyToken = async (token) => {
   try {
-    const [_bearer, token] = authorization.split(' ');
     const { userId } = jwt.verify(token, process.env.JWT_SECRET);
 
     const usersApi = new UsersApi();
@@ -25,13 +22,31 @@ const authorizeUser = async (req) => {
   }
 
 }
-export const context = async ({ req }) =>{
-  const loggerUserId = await authorizeUser(req);
+
+const authorizeUserWithBearerToken = async (req) => {
+  const { headers } = req;
+  const { authorization } = headers;
+
+  try {
+    const [_bearer, token] = authorization.split(' ');
+    return await verifyToken(token)
+  } catch (e) {
+    return 'Invalid Token';
+  }
+
+}
+
+export const context = async ({ req, res }) =>{
+  let loggerUserId = await authorizeUserWithBearerToken(req);
+
+  if(!loggerUserId) loggerUserId = '';
+
   return {
     userDataLoader: makeUserDataLoader(getUsers(fetch)),
     postDataLoader: makePostDataLoader(getPosts(fetch)),
     getUsers: getUsers(fetch),
     getPosts: getPosts(fetch),
     loggerUserId,
+    res,
   };
 };
