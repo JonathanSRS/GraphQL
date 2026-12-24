@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { UsersApi } from "./user/DataSources";
+import { UsersApi } from "../schema/user/DataSources";
 
 const url = process.env.API_URL
 
