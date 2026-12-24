@@ -1,0 +1,9 @@
+mutation CREATE_COMMENT {
+  createComment(data: {
+    postId: ""
+    comment: ""
+  }){
+    id
+    comment
+  }
+}
