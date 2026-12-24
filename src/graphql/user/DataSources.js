@@ -1,10 +1,13 @@
 import { RESTDataSource } from 'apollo-datasource-rest';
 import { createUserFn, updateUserFn, deleteUserFn } from './utils/UserRepository';
+import { makeUserDataLoader } from "./DataLoaders"
+
 
 export class UsersApi extends RESTDataSource {
   constructor() {
     super();
     this.baseURL = process.env.API_URL + '/users';
+    this.dataLoader = makeUserDataLoader(this.getUsers.bind(this));
   }
 
   async getUsers(urlParams = {}) {
@@ -29,5 +32,9 @@ export class UsersApi extends RESTDataSource {
 
   async deleteUser(userId){
     return deleteUserFn(userId, this);
+  }
+
+  batchLoadById(id){
+    return this.dataLoader.load(id)
   }
 }

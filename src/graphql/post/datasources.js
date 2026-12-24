@@ -1,10 +1,12 @@
 import { RESTDataSource } from "apollo-datasource-rest";
 import { createPostFn, deletePostFn, updatePostFn } from "./utils/PostRepository";
+import { makePostDataLoader } from "./DataLoaders"
 
 export class PostApi extends RESTDataSource{
   constructor(){
     super();
     this.baseURL = `${process.env.API_URL}/posts`;
+    this.dataLoader = makePostDataLoader(this.getPosts.bind(this));
   }
 
   async getPosts(urlParams = {}){
@@ -29,5 +31,9 @@ export class PostApi extends RESTDataSource{
 
   async deletePost(postId){
     return deletePostFn(postId, this)
+  }
+
+  batchLoadByUserId(id){
+    return this.dataLoader.load(id)
   }
 }

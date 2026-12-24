@@ -1,7 +1,3 @@
-import { makePostDataLoader } from "./post/DataLoaders";
-import { makeUserDataLoader } from "./user/DataLoaders";
-import { getUsers } from "./user/utils/utils";
-import { getPosts } from "./post/utils/utils";
 import jwt from "jsonwebtoken";
 import { UsersApi } from "./user/DataSources";
 
@@ -42,10 +38,6 @@ export const context = async ({ req, res }) =>{
   if(!loggerUserId) loggerUserId = '';
 
   return {
-    userDataLoader: makeUserDataLoader(getUsers(fetch)),
-    postDataLoader: makePostDataLoader(getPosts(fetch)),
-    getUsers: getUsers(fetch),
-    getPosts: getPosts(fetch),
     loggerUserId,
     res,
   };

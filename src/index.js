@@ -2,7 +2,7 @@ import { ApolloServer} from "apollo-server";
 import { ApolloServerPluginLandingPageGraphQLPlayground } from "apollo-server-core";
 import { resolvers, typeDefs } from "./graphql/schema";
 import { context } from "./graphql/context";
-import { PostApi } from "./graphql/post/dataSources";
+import { PostApi } from "./graphql/post/DataSources";
 import { UsersApi } from "./graphql/user/DataSources";
 import { LoginApi } from "./graphql/login/DataSources";
 

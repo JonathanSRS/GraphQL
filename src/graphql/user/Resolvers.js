@@ -11,8 +11,8 @@ const users = async (_,__, { dataSources }) => {
   return users;
 };
 
-const posts = ({ id }, _, { postDataLoader }) =>{
-  return postDataLoader.load(id);
+const posts = ({ id }, _, { dataSources }) =>{
+  return dataSources.PostApi.batchLoadByUserId(id);
 };
 
 const createUser = async(_, { data }, { dataSources }) => {
