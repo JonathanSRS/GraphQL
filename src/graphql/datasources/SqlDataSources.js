@@ -6,7 +6,7 @@ export class SQLDatasource extends DataSource{
   constructor(dbConnection){
     super();
     this.db = dbConnection;
-    this.loader = new DataLoader(async (ids) => this.batchLoaderCallback(ids));
+    this._loader = new DataLoader(async (ids) => this.batchLoaderCallback(ids));
   }
 
   initialize({ context, cache }){
