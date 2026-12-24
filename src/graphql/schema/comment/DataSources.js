@@ -17,6 +17,12 @@ export class CommentSQlDataSource extends SQLDatasource {
     return comment.map((comment) => commentReducer(comment));
   }
 
+   async getByPostId(post_id) {
+    const query = this.db(this.tableName).where({ post_id });
+    const comments = await query;
+    return comments.map((comment) => commentReducer(comment));
+  }
+
   async create({ userId, postId, comment }){
     const partialComment = {
       user_id: userId,
@@ -33,5 +39,17 @@ export class CommentSQlDataSource extends SQLDatasource {
       createAt: new Date().toISOString(),
       ...partialComment,
     }
+  }
+
+  async batchLoaderCallback(post_ids){
+    const query = this.db('comments').whereIn('post_id', post_ids)
+    const comments = await query;
+    const filteredComments = post_ids.map((post_id) => {
+      return comments.filter(
+        (comment) => String(comment.post_id) === String(post_id)
+      )
+      .map((comment) => commentReducer(comment));
+    });
+    return filteredComments;
   }
 }

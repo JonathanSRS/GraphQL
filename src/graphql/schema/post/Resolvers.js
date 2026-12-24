@@ -37,6 +37,10 @@ const deletePost = async(_, {postId}, { dataSources, loggerUserId }) => {
   return dataSources.PostApi.deletePost(postId)
 }
 
+const comments = async ({id: post_id }, _, { dataSources }) => {
+  return dataSources.CommentDb.batchLoad(post_id)
+}
+
 export const postResolvers ={
   Query: { post, posts},
   Post: {
@@ -44,7 +48,8 @@ export const postResolvers ={
       const timestamp = new Date(createdAt).getTime()/1000;
       return Math.floor(timestamp);
     },
-    user
+    user,
+    comments
   },
   PostResult: {
     __resolveType:(obj) => {
