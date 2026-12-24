@@ -1,4 +1,4 @@
-import { checkIsLoggedIn } from "../login/utils/loginFunctions";
+import { checkIsLoggedIn } from "../login/utils/LoginFunctions";
 
 const post = async (_, { id }, { dataSources }) =>{
   const post = await dataSources.PostApi.getPost(id);

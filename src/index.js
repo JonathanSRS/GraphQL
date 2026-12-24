@@ -3,8 +3,8 @@ import { ApolloServerPluginLandingPageGraphQLPlayground } from "apollo-server-co
 import { resolvers, typeDefs } from "./graphql/schema";
 import { context } from "./graphql/context";
 import { PostApi } from "./graphql/post/dataSources";
-import { UsersApi } from "./graphql/user/dataSouces";
-import { LoginApi } from "./graphql/login/dataSources";
+import { UsersApi } from "./graphql/user/DataSources";
+import { LoginApi } from "./graphql/login/DataSources";
 
 const server = new ApolloServer({
   typeDefs,

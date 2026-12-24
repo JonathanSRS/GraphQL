@@ -1,7 +1,7 @@
 import { gql } from "apollo-server";
 import { userTypeDefs } from "./user/TypeDefs";
 import { userResolvers } from "./user/Resolvers";
-import { scalarTypeResolver } from "./scalarType/REsolver";
+import { scalarTypeResolver } from "./scalarType/Resolver";
 import { scalarTypeDefs } from "./scalarType/TypeDefs";
 import { postTypeDefs } from "./post/TypeDefs";
 import { postResolvers } from "./post/Resolvers";

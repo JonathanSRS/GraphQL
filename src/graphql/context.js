@@ -1,9 +1,9 @@
-import { makePostDataLoader } from "./post/dataLoaders";
-import { makeUserDataLoader } from "./user/dataLoaders";
+import { makePostDataLoader } from "./post/DataLoaders";
+import { makeUserDataLoader } from "./user/DataLoaders";
 import { getUsers } from "./user/utils/utils";
 import { getPosts } from "./post/utils/utils";
 import jwt from "jsonwebtoken";
-import { UsersApi } from "./user/dataSouces";
+import { UsersApi } from "./user/DataSources";
 
 const url = process.env.API_URL
 

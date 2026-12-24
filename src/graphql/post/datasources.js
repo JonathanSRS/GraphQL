@@ -1,5 +1,5 @@
 import { RESTDataSource } from "apollo-datasource-rest";
-import { createPostFn, deletePostFn, updatePostFn } from "./utils/postRepository";
+import { createPostFn, deletePostFn, updatePostFn } from "./utils/PostRepository";
 
 export class PostApi extends RESTDataSource{
   constructor(){
