@@ -7,6 +7,8 @@ import { postTypeDefs } from "./schema/post/TypeDefs";
 import { postResolvers } from "./schema/post/Resolvers";
 import { loginTypeDefs } from "./schema/login/TypeDefs";
 import { loginResolvers } from "./schema/login/Resolvers";
+import { commentTypeDefs } from "./schema/comment/TypeDefs";
+import { commentResolvers } from "./schema/comment/Resolvers";
 
 const rootTypeDefs = gql`
   type Query{
@@ -28,5 +30,5 @@ const rootResolvers = {
   }
 };
 
-export const typeDefs = [rootTypeDefs, userTypeDefs, postTypeDefs, scalarTypeDefs, loginTypeDefs];
-export const resolvers = [rootResolvers, userResolvers, postResolvers, scalarTypeResolver, loginResolvers];
+export const typeDefs = [rootTypeDefs, userTypeDefs, postTypeDefs, scalarTypeDefs, loginTypeDefs, commentTypeDefs];
+export const resolvers = [rootResolvers, userResolvers, postResolvers, scalarTypeResolver, loginResolvers, commentResolvers];

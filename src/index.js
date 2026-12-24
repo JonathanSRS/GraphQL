@@ -5,6 +5,8 @@ import { context } from "./graphql/context/Context";
 import { PostApi } from "./graphql/schema/post/DataSources";
 import { UsersApi } from "./graphql/schema/user/DataSources";
 import { LoginApi } from "./graphql/schema/login/DataSources";
+import { CommentSQlDataSource } from "./graphql/schema/comment/DataSources";
+import { knex } from "../src/knex/index";
 
 const server = new ApolloServer({
   typeDefs,
@@ -15,6 +17,7 @@ const server = new ApolloServer({
         PostApi: new PostApi(),
         UsersApi: new UsersApi(),
         LoginApi: new LoginApi(),
+        CommentDb: new CommentSQlDataSource(knex),
     };
   },
   plugins: [ApolloServerPluginLandingPageGraphQLPlayground({
